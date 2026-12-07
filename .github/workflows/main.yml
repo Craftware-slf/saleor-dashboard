@@ -4,7 +4,9 @@ permissions:
 
 on:
   push:
-    branches: [main]
+    # Craftware: include `craftware/main` (the fork's default branch) so pushes
+    # seed the pnpm and ESLint caches that PR runs inherit on their first push.
+    branches: [main, craftware/main]
   pull_request:
     types: [opened, synchronize, reopened]
 
@@ -19,7 +21,10 @@ jobs:
   # Dependency advisories are handled by Dependabot/`dependency-check.yaml`, not here.
   # See FEAT-075.
 
-  tsc-and-linters:
+  # Craftware: split upstream `tsc-and-linters` into parallel `typecheck`, `eslint`
+  # (with content-hashed cache), and `prettier` (single check pass) jobs to cut PR
+  # critical-path wall time.
+  typecheck:
     runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
@@ -37,11 +42,46 @@ jobs:
       - name: Run tsc
         run: pnpm run check-types
 
-      - name: Run lint
-        run: pnpm run lint
+  eslint:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v5.0.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version-file: "package.json"
+          cache: "pnpm"
 
-      - name: Check for uncommitted lint changes
-        run: git diff --exit-code ./src
+      - name: Install deps
+        run: pnpm install
+
+      - name: Cache ESLint
+        uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
+        with:
+          path: .eslintcache
+          key: eslint-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml', 'eslint.config.mjs') }}-${{ github.sha }}
+          restore-keys: |
+            eslint-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml', 'eslint.config.mjs') }}-
+
+      - name: Run ESLint
+        run: pnpm exec cross-env NODE_OPTIONS=--max-old-space-size=8192 eslint "{src,playwright}/**/*.@(tsx|ts|jsx|js)" --cache --cache-location .eslintcache --cache-strategy content
+
+  prettier:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v5.0.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version-file: "package.json"
+          cache: "pnpm"
+
+      - name: Install deps
+        run: pnpm install
 
       - name: Check Prettier formatting
         run: pnpm run format:check
@@ -61,16 +101,11 @@ jobs:
       - name: Install deps
         run: pnpm install
 
+      # Craftware: drop `--coverage` and the Codecov upload (this fork has no
+      # CODECOV_TOKEN and the step targeted upstream `saleor/saleor-dashboard`,
+      # failing silently on every run).
       - name: Run tests
-        run: pnpm run test:ci
-
-      - name: Upload coverage reports to Codecov
-        uses: codecov/codecov-action@75cd11691c0faa626561e295848008c8a7dddffe # v5.5.4
-        with:
-          token: ${{ secrets.CODECOV_TOKEN }}
-          slug: saleor/saleor-dashboard
-          directory: coverage/units
-          flags: units
+        run: CI=true pnpm exec jest --silent && pnpm run test:lint-rules
 
   translation-messages:
     runs-on: ubuntu-22.04
@@ -116,17 +151,10 @@ jobs:
       - name: Install deps
         run: pnpm install
 
+      # Craftware: run without `--coverage` and drop the Codecov upload (no
+      # CODECOV_TOKEN in this fork).
       - name: Run Storybook tests
-        run: pnpm run test-storybook:coverage
-
-      - name: Upload coverage reports to Codecov
-        if: always()
-        uses: codecov/codecov-action@75cd11691c0faa626561e295848008c8a7dddffe # v5.5.4
-        with:
-          token: ${{ secrets.CODECOV_TOKEN }}
-          slug: saleor/saleor-dashboard
-          directory: coverage/storybook
-          flags: storybook
+        run: pnpm run test-storybook
 
   # Craftware: `chromatic` removed — it needs a CHROMATIC_PROJECT_TOKEN secret this
   # fork does not have, so it errored out on every PR. There is no visual-approval
