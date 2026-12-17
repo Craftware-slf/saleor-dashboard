@@ -11,6 +11,7 @@ import { FormattedMessage } from "react-intl";
 
 import { RefundedIcon } from "../../../icons/RefundedIcon";
 import { actionButtonsMessages } from "./messages";
+import { OpenCarrierSiteButton } from "./OpenCarrierSiteButton";
 
 interface ActionButtonsProps {
   orderId: string;
@@ -45,9 +46,11 @@ export const ActionButtons = ({
   onApprove,
   hasLabel,
   onPrintLabel,
+  carrierSite,
 }: ActionButtonsProps) => {
   const navigate = useNavigator();
   const hasTrackingNumber = !!trackingNumber;
+  const trimmedTrackingNumber = trackingNumber?.trim();
   const printLabelButton =
     hasLabel && onPrintLabel ? (
       <Button data-test-id="print-label-button" variant="secondary" onClick={onPrintLabel}>
@@ -107,6 +110,9 @@ export const ActionButtons = ({
         </Button>
       )}
       {printLabelButton}
+      {carrierSite && trimmedTrackingNumber && (
+        <OpenCarrierSiteButton site={carrierSite} trackingNumber={trimmedTrackingNumber} />
+      )}
     </Box>
   );
 };

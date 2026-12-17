@@ -2,6 +2,7 @@
 import { DashboardCard } from "@dashboard/components/Card";
 import { iconSize, iconStrokeWidth } from "@dashboard/components/icons";
 import { FulfillmentStatus, type OrderDetailsFragment } from "@dashboard/graphql";
+import { type CarrierSite } from "@dashboard/orders/carrierSite";
 import { orderHasTransactions } from "@dashboard/orders/types";
 import { mergeRepeatedOrderLines } from "@dashboard/orders/utils/data";
 import { Box, Button, Dropdown, List, Text, useTheme } from "@saleor/macaw-ui-next";
@@ -21,6 +22,8 @@ interface OrderFulfillmentCardProps {
   // Craftware: carrier label print, surfaced next to the tracking button.
   hasLabel?: boolean;
   onPrintLabel?: () => void;
+  // Craftware: the carrier's shipments page for this order, if it has one.
+  carrierSite?: CarrierSite | null;
   dataTestId?: string;
   onOrderLineShowMetadata: (id: string) => void;
   onShowLinePriceBreakdown?: (lineId: string) => void;
@@ -54,6 +57,7 @@ export const OrderFulfillmentCard = (props: OrderFulfillmentCardProps) => {
     onTrackingCodeAdd,
     hasLabel,
     onPrintLabel,
+    carrierSite,
     onOrderLineShowMetadata,
     onShowLinePriceBreakdown,
     onFulfillmentShowMetadata,
@@ -105,6 +109,7 @@ export const OrderFulfillmentCard = (props: OrderFulfillmentCardProps) => {
               hasTransactions={orderHasTransactions(order)}
               hasLabel={hasLabel}
               onPrintLabel={onPrintLabel}
+              carrierSite={carrierSite}
             />
             {cancelableStatuses.includes(fulfillment?.status) && (
               <Dropdown>
