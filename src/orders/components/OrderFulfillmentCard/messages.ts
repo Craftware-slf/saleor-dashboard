@@ -21,4 +21,21 @@ export const actionButtonsMessages = defineMessages({
     defaultMessage: "Print Label",
     description: "print shipping label button",
   },
+  openCarrierSite: {
+    defaultMessage: "Open in {carrier}",
+    id: "HLG39Y",
+    description: "button that copies the tracking number and opens the carrier's website",
+  },
+  trackingNumberCopied: {
+    defaultMessage:
+      "Tracking number {trackingNumber} copied. Paste it into the search in {carrier}.",
+    id: "zfekLi",
+    description: "notification after opening the carrier's website",
+  },
+  trackingNumberCopyFailed: {
+    defaultMessage:
+      "Could not copy. Tracking number: {trackingNumber}. Type it into the search in {carrier}.",
+    id: "GN0g6I",
+    description: "notification after opening the carrier's website when copying failed",
+  },
 });

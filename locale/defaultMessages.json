@@ -3480,6 +3480,10 @@
     "context": "order history message",
     "string": "Fulfillment was cancelled"
   },
+  "GN0g6I": {
+    "context": "notification after opening the carrier's website when copying failed",
+    "string": "Could not copy. Tracking number: {trackingNumber}. Type it into the search in {carrier}."
+  },
   "GNKG74": {
     "context": "webhooks inactive label",
     "string": "Inactive"
@@ -3694,6 +3698,10 @@
   "HHrJ5a": {
     "context": "conditional discount quantity rule option",
     "string": "Quantity list (e.g. 8, 12, 16)"
+  },
+  "HLG39Y": {
+    "context": "button that copies the tracking number and opens the carrier's website",
+    "string": "Open in {carrier}"
   },
   "HLqWXA": {
     "context": "voucher value requirement",
@@ -12186,6 +12194,10 @@
   },
   "zfSKyx": {
     "string": "Clear history"
+  },
+  "zfekLi": {
+    "context": "notification after opening the carrier's website",
+    "string": "Tracking number {trackingNumber} copied. Paste it into the search in {carrier}."
   },
   "zfjAc7": {
     "context": "grant refund, card header",

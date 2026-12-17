@@ -26,6 +26,7 @@ import { type SubmitPromise } from "@dashboard/hooks/useForm";
 import useNavigator from "@dashboard/hooks/useNavigator";
 import { useNotifier } from "@dashboard/hooks/useNotifier";
 import { storage } from "@dashboard/legacy-sdk/core/storage";
+import { getOrderCarrierSite } from "@dashboard/orders/carrierSite";
 import { defaultGraphiQLQuery } from "@dashboard/orders/queries";
 import { rippleOrderMetadata } from "@dashboard/orders/ripples/orderMetadata";
 import { orderShouldUseTransactions } from "@dashboard/orders/types";
@@ -174,6 +175,8 @@ const OrderDetailsPage = (props: OrderDetailsPageProps) => {
   const hasDroppLabel = !!order?.metadata?.some(
     m => m.key === "carrier_reference" || m.key === "tracking_number",
   );
+  // Craftware: the carrier's shipments page, opened from each fulfillment card.
+  const carrierSite = getOrderCarrierSite(order);
   const handlePrintDroppLabel = async () => {
     const token = storage.getAccessToken();
     const base = getSaleorAppBcUrl().replace(/\/+$/, "");
@@ -347,6 +350,7 @@ const OrderDetailsPage = (props: OrderDetailsPageProps) => {
                   onOrderFulfillmentApprove={() => onFulfillmentApprove(fulfillment.id)}
                   hasLabel={hasDroppLabel}
                   onPrintLabel={handlePrintDroppLabel}
+                  carrierSite={carrierSite}
                 />
               ))}
 

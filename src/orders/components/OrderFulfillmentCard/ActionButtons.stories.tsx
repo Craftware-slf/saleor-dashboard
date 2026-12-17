@@ -1,4 +1,5 @@
 import { FulfillmentStatus } from "@dashboard/graphql";
+import { CARRIER_SITES } from "@dashboard/orders/carrierSite";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { fn } from "storybook/test";
 
@@ -43,4 +44,24 @@ export const FulfilledNoTracking: Story = {
 
 export const FulfilledWithTracking: Story = {
   args: { status: FulfillmentStatus.FULFILLED, trackingNumber: "TRK-12345" },
+};
+
+export const FulfilledWithTrackingDropp: Story = {
+  args: {
+    status: FulfillmentStatus.FULFILLED,
+    trackingNumber: "TRK-12345",
+    hasLabel: true,
+    onPrintLabel: fn(),
+    carrierSite: CARRIER_SITES.dropp,
+  },
+};
+
+export const FulfilledWithTrackingPosturinn: Story = {
+  args: {
+    status: FulfillmentStatus.FULFILLED,
+    trackingNumber: "TRK-12345",
+    hasLabel: true,
+    onPrintLabel: fn(),
+    carrierSite: CARRIER_SITES.posturinn,
+  },
 };

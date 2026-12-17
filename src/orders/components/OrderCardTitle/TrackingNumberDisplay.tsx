@@ -34,6 +34,8 @@ export const TrackingNumberDisplay = ({
           onFocus={() => setShowCopyButton(true)}
           onBlur={() => setShowCopyButton(false)}
           data-test-id="tracking-number-set"
+          // Craftware: a long number has no break point, so it would push the toolbar off the card.
+          style={{ overflowWrap: "anywhere" }}
         >
           {intl.formatMessage(
             {
