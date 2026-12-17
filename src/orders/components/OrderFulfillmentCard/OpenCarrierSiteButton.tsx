@@ -9,7 +9,7 @@ import { actionButtonsMessages } from "./messages";
 import styles from "./OpenCarrierSiteButton.module.css";
 
 // The new tab takes focus, so the toast has to outlast the default 3 s for staff to see it.
-export const CARRIER_SITE_COPIED_TOAST_MS = 10_000;
+const CARRIER_SITE_COPIED_TOAST_MS = 10_000;
 
 interface OpenCarrierSiteButtonProps {
   site: CarrierSite;
