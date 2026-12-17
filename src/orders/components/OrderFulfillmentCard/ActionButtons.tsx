@@ -3,6 +3,7 @@ import { FulfillmentStatus } from "@dashboard/graphql";
 import useNavigator from "@dashboard/hooks/useNavigator";
 import { DEFAULT_ICON_SIZE } from "@dashboard/icons/utils";
 import { buttonMessages, commonMessages } from "@dashboard/intl";
+import { type CarrierSite } from "@dashboard/orders/carrierSite";
 import { orderPaymentRefundUrl } from "@dashboard/orders/urls";
 import { Box, Button, Text } from "@saleor/macaw-ui-next";
 import { CheckIcon, PrinterIcon, TruckIcon } from "lucide-react";
@@ -23,6 +24,8 @@ interface ActionButtonsProps {
   // Craftware: print the carrier shipping label (sits next to Edit tracking).
   hasLabel?: boolean;
   onPrintLabel?: () => any;
+  // Craftware: the carrier's shipments page for this order, if it has one.
+  carrierSite?: CarrierSite | null;
 }
 
 const statusesToShow = [
