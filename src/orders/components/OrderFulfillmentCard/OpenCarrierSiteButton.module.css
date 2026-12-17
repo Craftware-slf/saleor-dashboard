@@ -1,0 +1,17 @@
+/*
+ * The fulfillment card's toolbar never shrinks, so with the label it overflows the card
+ * on windows narrower than 1536px. There the button is a 32px square with only its icon.
+ *
+ * `a.button` (0,1,1) beats macaw's single-class button rules without !important.
+ */
+@media (width < 1536px) {
+  a.button {
+    width: 32px;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .label {
+    display: none;
+  }
+}
