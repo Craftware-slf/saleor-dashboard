@@ -9,6 +9,7 @@ import { type MouseEvent, useMemo } from "react";
 import { FormattedMessage } from "react-intl";
 
 import { messages } from "./message";
+import { openedFromAppState } from "./useAppPageBack";
 
 type Logo = AppLogo | undefined;
 
@@ -45,7 +46,7 @@ export const AppPageNav = ({
   const navigate = useNavigator();
   const { hasManagedAppsPermission } = useHasManagedAppsPermission();
   const navigateToManageAppScreen = () => {
-    navigate(ExtensionsUrls.resolveEditManifestExtensionUrl(appId));
+    navigate(ExtensionsUrls.resolveEditManifestExtensionUrl(appId), { state: openedFromAppState });
   };
   const logo = useMemo(
     (): Logo =>

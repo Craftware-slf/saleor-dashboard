@@ -2,7 +2,7 @@ import { renderHook } from "@testing-library/react";
 import { type MouseEvent } from "react";
 import useRouter from "use-react-router";
 
-import { useAppPageBack } from "./useAppPageBack";
+import { useAppPageBack, useAppSettingsBack } from "./useAppPageBack";
 
 jest.mock("use-react-router");
 
@@ -69,5 +69,30 @@ describe("useAppPageBack", () => {
 
     // Assert
     expect(goBack).not.toHaveBeenCalled();
+  });
+});
+
+describe("useAppSettingsBack", () => {
+  const setupSettings = (isActive: boolean, state?: object) => {
+    (useRouter as jest.Mock).mockReturnValue({ history: { goBack }, location: { state } });
+
+    return renderHook(() => useAppSettingsBack(isActive)).result;
+  };
+
+  beforeEach(() => goBack.mockClear());
+
+  it.each([
+    ["goes back when opened from the app", true, { openedFromApp: true }, 1],
+    ["follows the link when opened from the extensions list", true, undefined, 0],
+    ["follows the link when the app was deactivated", false, { openedFromApp: true }, 0],
+  ])("%s", (_, isActive, state, times) => {
+    // Arrange
+    const result = setupSettings(isActive, state);
+
+    // Act
+    result.current(click());
+
+    // Assert
+    expect(goBack).toHaveBeenCalledTimes(times);
   });
 });

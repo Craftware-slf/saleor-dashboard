@@ -1,6 +1,7 @@
 import { AppHeaderOptions } from "@dashboard/extensions/components/AppHeaderOptions";
 import { ExtensionsUrls } from "@dashboard/extensions/urls";
 import { AppPageNav } from "@dashboard/extensions/views/ViewManifestExtension/components/AppPage/AppPageNav";
+import { useAppSettingsBack } from "@dashboard/extensions/views/ViewManifestExtension/components/AppPage/useAppPageBack";
 import { type AppQuery } from "@dashboard/graphql";
 
 interface HeaderProps {
@@ -16,6 +17,7 @@ export const Header = ({
   onAppDeactivateOpen,
   onAppDeleteOpen,
 }: HeaderProps) => {
+  const handleGoBack = useAppSettingsBack(!!data?.isActive);
   const getBackButtonUrl = () => {
     /**
      * App is null with first render
@@ -49,6 +51,7 @@ export const Header = ({
         appLogoUrl={data.brand?.logo.default}
         appId={data.id}
         goBackUrl={getBackButtonUrl()}
+        onGoBack={handleGoBack}
         showMangeAppButton={false}
       />
 
