@@ -5,7 +5,7 @@ import { ExtensionsUrls } from "@dashboard/extensions/urls";
 import { useHasManagedAppsPermission } from "@dashboard/hooks/useHasManagedAppsPermission";
 import useNavigator from "@dashboard/hooks/useNavigator";
 import { Box, Button, Text } from "@saleor/macaw-ui-next";
-import { useMemo } from "react";
+import { type MouseEvent, useMemo } from "react";
 import { FormattedMessage } from "react-intl";
 
 import { messages } from "./message";
@@ -23,6 +23,7 @@ interface AppPageNavProps {
    * Render a back arrow only if an URL is provided.
    */
   goBackUrl?: string;
+  onGoBack?: (event: MouseEvent) => void;
   /**
    * Temporary prop, so the header can be composed with buttons instead hard coding them.
    * Component is used on Manage App page too, so the button should be hidden there
@@ -37,6 +38,7 @@ export const AppPageNav = ({
   author,
   appLogoUrl,
   goBackUrl,
+  onGoBack,
   appId,
   showMangeAppButton = true,
 }: AppPageNavProps) => {
@@ -59,7 +61,7 @@ export const AppPageNav = ({
     <TopNavWrapper>
       <Box display="flex" alignItems="center" justifyContent="space-between" width="100%">
         <Box display="flex" gap={2} alignItems="center">
-          {goBackUrl && <TopNavLink to={goBackUrl} variant="secondary" />}
+          {goBackUrl && <TopNavLink to={goBackUrl} onClick={onGoBack} variant="secondary" />}
           <Box display="flex" gap={4} alignItems="center">
             <AppAvatar size={8} logo={logo} />
             <Box display="flex" flexDirection="column">
