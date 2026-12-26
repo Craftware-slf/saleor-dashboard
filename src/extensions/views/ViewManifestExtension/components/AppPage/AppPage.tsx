@@ -8,6 +8,7 @@ import { Box } from "@saleor/macaw-ui-next";
 
 import { AppFrame } from "../AppFrame/AppFrame";
 import { AppPageNav } from "./AppPageNav";
+import { useAppPageBack } from "./useAppPageBack";
 
 interface AppPageProps {
   data: AppQuery["app"];
@@ -18,6 +19,7 @@ interface AppPageProps {
 
 export const AppPage = ({ data, url, onError, refetch }: AppPageProps) => {
   const shop = useShop();
+  const handleGoBack = useAppPageBack();
 
   /**
    * TODO Make some loading state
@@ -37,6 +39,7 @@ export const AppPage = ({ data, url, onError, refetch }: AppPageProps) => {
         appLogoUrl={data?.brand?.logo.default}
         showMangeAppButton={true}
         goBackUrl={ExtensionsUrls.resolveInstalledExtensionsUrl()}
+        onGoBack={handleGoBack}
       />
       <DetailPageLayout.Content>
         <Box
